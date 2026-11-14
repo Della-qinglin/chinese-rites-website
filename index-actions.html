@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部行礼一览｜古代中华行礼礼仪科普网站</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav"></nav>
+<main>
+<p class="breadcrumb"><a href="index.html">首页</a> › 全部行礼一览</p><h1>全部行礼一览</h1><p>共 11 条站内收录正统行礼</p><div class="filter-bar">按场景筛选：<label><input type="checkbox" class="cat-filter" value="xiangjian"> 相见之礼</label> <label><input type="checkbox" class="cat-filter" value="rensheng"> 人生之礼</label> <label><input type="checkbox" class="cat-filter" value="suishi"> 岁时之礼</label> <button onclick="clearFilter()">清空</button></div><section class="card-grid" id="action-grid"><div class="action-card" data-cats="suishi xiangjian"><h3>拱手</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/gongshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi xiangjian"><h3>揖礼</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/yili.html">查看详情 →</a></p></div><div class="action-card" data-cats="xiangjian"><h3>长揖</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/changyi.html">查看详情 →</a></p></div><div class="action-card" data-cats="xiangjian"><h3>抱拳</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/baoquan.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng xiangjian"><h3>肃拜</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/subai.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng xiangjian"><h3>特揖</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/teyi.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>稽首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/qishou.html">查看详情 →</a></p></div><div class="action-card" data-cats="suishi"><h3>顿首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/dunshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="suishi"><h3>空首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/kongshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>再拜</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/zaibai.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>万福礼</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：<span class="placeholder">[占位：书名·篇名]</span></p><p><a href="actions/wanfu.html">查看详情 →</a></p></div></section></main>
+<footer></footer>
+<script src="data.js"></script>
+<script src="js/common.js"></script>
+<script>
+window.pageInit = function () {
+  var q = new URLSearchParams(location.search).get("q");
+  if (q) {
+    var inp = document.getElementById("nav-q");
+    if (inp) inp.value = q;
+    var hero = document.getElementById("hero-q");
+    if (hero) hero.value = q;
+  }
+  applyFilter(q);
+  document.querySelectorAll(".cat-filter").forEach(function (cb) {
+    cb.addEventListener("change", function () { applyFilter(); });
+  });
+};
+function applyFilter(keyword) {
+  var checked = Array.from(document.querySelectorAll(".cat-filter:checked")).map(function (c) { return c.value; });
+  var cards = document.querySelectorAll(".action-card");
+  var found = 0;
+  cards.forEach(function (card) {
+    var cats = card.getAttribute("data-cats").split(" ");
+    var catOk = checked.length === 0 || checked.some(function (c) { return cats.indexOf(c) !== -1; });
+    var text = card.textContent;
+    var kwOk = !keyword || text.indexOf(keyword) !== -1 || fuzzyMatch(keyword, text);
+    if (catOk && kwOk) { card.style.display = ""; found++; }
+    else { card.style.display = "none"; }
+  });
+  var grid = document.getElementById("action-grid");
+  if (found === 0) {
+    if (!document.getElementById("no-result")) {
+      var d = document.createElement("div");
+      d.id = "no-result";
+      d.textContent = "未找到匹配的行礼，建议浏览全部行礼一览。";
+      grid.appendChild(d);
+    }
+  } else {
+    var nr = document.getElementById("no-result");
+    if (nr) nr.remove();
+  }
+}
+function fuzzyMatch(kw, text) {
+  // 简单容错：去掉常见错字后子串匹配
+  var map = { "供": "拱", "首": "手", "依": "揖" };
+  var k = kw.split("").map(function (ch) { return map[ch] || ch; }).join("");
+  return text.indexOf(k) !== -1;
+}
+function clearFilter() {
+  document.querySelectorAll(".cat-filter").forEach(function (cb) { cb.checked = false; });
+  applyFilter();
+}
+</script>
+</body>
+</html>

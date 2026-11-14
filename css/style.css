@@ -1,0 +1,59 @@
+/* 骨架阶段：仅结构样式，不做视觉美化 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Microsoft YaHei", sans-serif; line-height: 1.6; color: #1f1f1f; }
+a { color: #1f1f1f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 顶部导航 */
+.site-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid #ccc; }
+.site-nav .logo { font-weight: bold; }
+.site-nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+.site-nav li { position: relative; }
+.site-nav .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; min-width: 140px; list-style: none; padding: 8px 0; margin: 0; }
+.site-nav li:hover .dropdown { display: block; }
+.site-nav .dropdown li { padding: 4px 12px; }
+.nav-search { display: flex; gap: 6px; }
+.nav-search input { padding: 4px 8px; }
+
+/* 主内容 */
+main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.breadcrumb { font-size: 14px; color: #666; margin-bottom: 16px; }
+
+/* 卡片网格 */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card { border: 1px solid #ccc; padding: 16px; }
+.card h3 { margin: 0 0 8px; }
+
+/* 标签 */
+.tier { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid #ccc; }
+.tier-A { background: #e8f4e8; }
+.tier-B { background: #fff4e0; }
+.tier-C { background: #f0f0f0; }
+
+/* 场景页：行礼摘要卡 */
+.scene-action { display: flex; gap: 16px; border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; }
+.scene-action .thumb { width: 120px; height: 80px; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; }
+.scene-action .info { flex: 1; }
+.scene-action .more { display: inline-block; margin-top: 8px; padding: 4px 12px; border: 1px solid #333; }
+
+/* 详情页 7 块 */
+.detail-section { border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; }
+.detail-section h2 { margin-top: 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.step { border: 1px solid #ccc; padding: 12px; }
+.dual-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dual-col > div { border: 1px solid #ccc; padding: 16px; }
+.scenario-links a { margin-right: 12px; }
+
+/* 筛选条 */
+.filter-bar { margin: 16px 0; }
+
+/* 页脚 */
+footer { border-top: 1px solid #ccc; padding: 16px 24px; font-size: 13px; color: #666; text-align: center; }
+
+/* 移动端（单断点，转单列） */
+@media (max-width: 768px) {
+  .dual-col { grid-template-columns: 1fr; }
+  .site-nav { flex-direction: column; align-items: stretch; gap: 8px; }
+  .site-nav ul { overflow-x: auto; white-space: nowrap; }
+}
