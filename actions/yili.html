@@ -7,24 +7,34 @@
 <title>揖礼｜古代中华行礼礼仪科普网站</title>
 <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body data-page="action" data-id="yili">
 <nav class="site-nav"></nav>
 <main>
-<p class="breadcrumb"><a href="../index.html">首页</a> › <a href="../scenes/peers.html">平辈相见</a> › 揖礼</p><h1>揖礼</h1><p>相见之礼、相见之礼、人生之礼、人生之礼、岁时之礼</p><div class="detail-section"><h2>礼仪简介</h2><p class="placeholder">[占位：行礼简介]</p></div><div class="detail-section"><h2>可信度标签</h2><span class="tier tier-A">礼书原文</span> <span class="placeholder">[占位：可信度说明]</span></div><div class="detail-section">
-<div class="dual-col">
-<div><h3>示范图 / GIF</h3><p class="placeholder">[占位：GIF 演示与高清示范图]</p></div>
-<div><h3>古籍原文</h3><p class="placeholder">[占位：古籍原文，含生僻字注音]</p><p><strong>史料出处：</strong><span class="placeholder">[占位：书名·篇名]</span></p><p><button onclick="copySource()">一键复制出处</button></p></div>
-</div>
-</div><div class="detail-section"><h2>分步图解</h2><div class="steps">
-<div class="step"><h4>Step 1</h4><p class="placeholder">[占位：步骤 1 动作说明]</p></div>
-<div class="step"><h4>Step 2</h4><p class="placeholder">[占位：步骤 2 动作说明]</p></div>
-<div class="step"><h4>Step 3</h4><p class="placeholder">[占位：步骤 3 动作说明]</p></div>
-</div></div><div class="detail-section"><h2>适用场景</h2><div class="scenario-links"><a href="../scenes/peers.html">平辈相见</a> <a href="../scenes/elders.html">拜见尊长</a> <a href="../scenes/wedding.html">传统婚礼</a> <a href="../scenes/coming.html">成人礼</a> <a href="../scenes/newyear.html">元日拜年</a></div></div><div class="detail-section"><h2>今天怎么理解</h2><p><strong>古代含义：</strong><span class="placeholder">[占位]</span></p><p><strong>现代用法：</strong><span class="placeholder">[占位]</span></p></div></main>
+<p class="breadcrumb" id="d-breadcrumb"></p>
+<h1 id="d-title"></h1>
+<p class="cats" id="d-cats"></p>
+
+<div class="detail-section"><h2>礼仪简介</h2><p id="d-intro"></p></div>
+
+<div class="detail-section"><h2>可信度标签</h2><p id="d-tier"></p><p class="note" id="d-tiernote"></p></div>
+
+<div class="detail-section"><h2>示范与出处</h2><div class="dual-col">
+<div><h3>示范图 / GIF</h3><div class="figure-placeholder">待补：揖礼示范图，4:3，1200×900</div>
+<p class="note">动作示意图仅示意动作要领，非文物影像，非历史原貌复原。</p></div>
+<div><h3>古籍原文与史料出处</h3><div id="d-sources"></div>
+<p><button onclick="copySource()">一键复制出处</button></p></div>
+</div></div>
+
+<div class="detail-section"><h2>分步图解</h2><div class="steps" id="d-steps"></div></div>
+
+<div class="detail-section"><h2>适用场景</h2><div class="scenario-links" id="d-scenes"></div></div>
+
+<div class="detail-section"><h2>今天怎么理解</h2>
+<p><strong>古代含义：</strong><span id="d-ancient"></span></p>
+<p><strong>现代用法：</strong><span id="d-modern"></span></p></div>
+</main>
 <footer></footer>
 <script src="../data.js"></script>
 <script src="../js/common.js"></script>
-<script>
-function copySource() { alert("出处已复制（占位）"); }
-</script>
 </body>
 </html>
