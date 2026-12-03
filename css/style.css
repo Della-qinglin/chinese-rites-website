@@ -1,55 +1,80 @@
-/* 骨架阶段：仅结构样式，不做视觉美化 */
+/* =========================================================
+   第 1 轮：仅配色。字号、行高、间距、布局保持骨架原值不动。
+   取值来源：design.md 二、色彩系统
+   ========================================================= */
+:root {
+  --bg: #F7F4ED;
+  --surface: #EDE7DA;
+  --text: #1F1F1F;
+  --text-sub: #6B665E;
+  --accent: #A63A2E;
+  --accent-text: #FFFFFF;
+  --line: #D8D0BE;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Microsoft YaHei", sans-serif; line-height: 1.6; color: #1f1f1f; }
-a { color: #1f1f1f; text-decoration: none; }
-a:hover { text-decoration: underline; }
+body { margin: 0; font-family: "Microsoft YaHei", sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: none; }
 
 /* 顶部导航 */
-.site-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid #ccc; }
+.site-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--bg); }
 .site-nav .logo { font-weight: bold; }
+.site-nav .logo a { color: var(--accent); }
 .site-nav ul { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
 .site-nav li { position: relative; }
-.site-nav .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; min-width: 140px; list-style: none; padding: 8px 0; margin: 0; }
+.site-nav .dropdown { display: none; position: absolute; top: 100%; left: 0; background: var(--bg); border: 1px solid var(--line); min-width: 140px; list-style: none; padding: 8px 0; margin: 0; }
 .site-nav li:hover .dropdown { display: block; }
 .site-nav .dropdown li { padding: 4px 12px; }
+.site-nav .dropdown a:hover { color: var(--accent); }
 .nav-search { display: flex; gap: 6px; }
-.nav-search input { padding: 4px 8px; }
+.nav-search input { padding: 4px 8px; background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 0; }
+.nav-search button { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 0; }
 
 /* 主内容 */
 main { max-width: 1000px; margin: 0 auto; padding: 24px; }
-.breadcrumb { font-size: 14px; color: #666; margin-bottom: 16px; }
+.breadcrumb { font-size: 14px; color: var(--text-sub); margin-bottom: 16px; }
+.breadcrumb a { color: var(--text-sub); }
+.breadcrumb a:hover { color: var(--accent); }
 
 /* 卡片网格 */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.card { border: 1px solid #ccc; padding: 16px; }
+.card { border: 1px solid var(--line); padding: 16px; background: var(--surface); border-radius: 0; }
 .card h3 { margin: 0 0 8px; }
 
-/* 标签 */
-.tier { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid #ccc; }
-.tier-A { background: #e8f4e8; }
-.tier-B { background: #fff4e0; }
-.tier-C { background: #f0f0f0; }
+/* 标签：A 实心朱砂，B 朱砂描边，C 墨色描边，不引入新色相 */
+.tier { display: inline-block; padding: 2px 8px; font-size: 12px; border: 1px solid var(--line); border-radius: 0; }
+.tier-A { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.tier-B { background: transparent; color: var(--accent); border-color: var(--accent); }
+.tier-C { background: transparent; color: var(--text-sub); border-color: var(--text-sub); }
 
 /* 场景页：行礼摘要卡 */
-.scene-action { display: flex; gap: 16px; border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; }
-.scene-action .thumb { width: 120px; height: 80px; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; }
+.scene-action { display: flex; gap: 16px; border: 1px solid var(--line); padding: 16px; margin-bottom: 16px; background: var(--surface); border-radius: 0; }
+.scene-action .thumb { width: 120px; height: 80px; border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; color: var(--text-sub); font-size: 12px; }
 .scene-action .info { flex: 1; }
-.scene-action .more { display: inline-block; margin-top: 8px; padding: 4px 12px; border: 1px solid #333; }
+.scene-action .more { display: inline-block; margin-top: 8px; padding: 4px 12px; border: 0; background: var(--accent); color: var(--accent-text); border-radius: 0; }
+.scene-action .more:hover { color: var(--accent-text); }
 
 /* 详情页 7 块 */
-.detail-section { border: 1px solid #ccc; padding: 16px; margin-bottom: 16px; }
+.detail-section { border: 1px solid var(--line); padding: 16px; margin-bottom: 16px; background: var(--surface); border-radius: 0; }
 .detail-section h2 { margin-top: 0; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-.step { border: 1px solid #ccc; padding: 12px; }
+.step { border: 1px solid var(--line); padding: 12px; background: var(--bg); border-radius: 0; }
 .dual-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.dual-col > div { border: 1px solid #ccc; padding: 16px; }
-.scenario-links a { margin-right: 12px; }
+.dual-col > div { border: 1px solid var(--line); padding: 16px; background: var(--bg); border-radius: 0; }
+.scenario-links a { margin-right: 12px; color: var(--accent); }
 
 /* 筛选条 */
 .filter-bar { margin: 16px 0; }
+.filter-bar button { background: transparent; border: 1px solid var(--text); color: var(--text); border-radius: 0; }
+
+/* 首页首屏区 */
+.hero { border: 1px solid var(--line) !important; background: var(--surface); }
+.hero input { background: var(--bg); border: 1px solid var(--line); color: var(--text); border-radius: 0; }
+.hero button { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 0; }
 
 /* 页脚 */
-footer { border-top: 1px solid #ccc; padding: 16px 24px; font-size: 13px; color: #666; text-align: center; }
+footer { border-top: 1px solid var(--line); padding: 16px 24px; font-size: 13px; color: var(--text-sub); text-align: center; background: var(--surface); }
 
 /* 移动端（单断点，转单列） */
 @media (max-width: 768px) {
@@ -57,3 +82,106 @@ footer { border-top: 1px solid #ccc; padding: 16px 24px; font-size: 13px; color:
   .site-nav { flex-direction: column; align-items: stretch; gap: 8px; }
   .site-nav ul { overflow-x: auto; white-space: nowrap; }
 }
+
+/* =========================================================
+   第 2 轮：仅字体。配色、间距、布局保持第 1 轮结果不动。
+   取值来源：design.md 三、字体规范（两族字体 / 28·20·16·14 / 行高 1.75 / 行宽 40 字）
+   ========================================================= */
+:root {
+  --font-title: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --font-body: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
+
+h1 { font-family: var(--font-title); font-size: 28px; line-height: 40px; font-weight: 600; }
+h2 { font-family: var(--font-title); font-size: 20px; line-height: 30px; font-weight: 600; }
+h3 { font-family: var(--font-title); font-size: 20px; line-height: 30px; font-weight: 600; }
+h4 { font-family: var(--font-body); font-size: 16px; line-height: 28px; font-weight: 600; }
+
+.site-nav .logo { font-family: var(--font-title); font-size: 20px; line-height: 30px; }
+.card h3 { font-family: var(--font-title); font-size: 20px; line-height: 30px; }
+
+/* 辅助文字统一 14px / 24px */
+.breadcrumb, footer, .tier, .scene-action .thumb, .placeholder { font-size: 14px; line-height: 24px; }
+
+button, input { font-family: var(--font-body); font-size: 16px; }
+
+/* 行宽控制：长段落不超过 640px（16px 字号 ≈ 40 个汉字） */
+.detail-section p,
+main > p { max-width: 640px; }
+
+/* =========================================================
+   第 3 轮：仅间距。配色与字体保持前两轮结果不动。
+   全站只用 8 / 16 / 24 / 32 / 48，清除 4、6、12、13 等杂值。
+   取值来源：design.md 四、间距系统 / 六、布局规则
+   ========================================================= */
+p { margin: 0 0 16px; }
+h1, h2, h3, h4 { margin: 0 0 16px; }
+
+/* 导航：高 64，左右 48 */
+.site-nav { height: 64px; padding: 0 48px; }
+.site-nav ul { gap: 24px; }
+.site-nav .dropdown { padding: 8px 0; }
+.site-nav .dropdown li { padding: 8px 16px; }
+.nav-search { gap: 8px; }
+.nav-search input { padding: 8px 16px; }
+.nav-search button { padding: 8px 24px; }
+
+/* 容器：1080 居中，上下 48 */
+main { max-width: 1080px; padding: 48px; }
+.breadcrumb { margin-bottom: 32px; }
+
+/* 卡片网格：3 列，gap 24 */
+.card-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { padding: 24px; }
+.card h3 { margin: 0 0 16px; }
+
+/* 首屏区 */
+.hero { padding: 48px !important; margin-bottom: 32px !important; }
+.hero form { margin-top: 24px !important; }
+
+/* 标签：内边距归入规范值 */
+.tier { padding: 8px 16px; }
+
+/* 场景摘要卡 */
+.scene-action { gap: 24px; padding: 24px; margin-bottom: 24px; }
+.scene-action .thumb { width: 160px; height: 120px; }
+.scene-action .more { margin-top: 16px; padding: 8px 24px; }
+
+/* 详情页板块之间 32 */
+.detail-section { padding: 24px; margin-bottom: 32px; }
+.detail-section h2 { margin: 0 0 16px; }
+.steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.step { padding: 16px; }
+.dual-col { gap: 32px; }
+.dual-col > div { padding: 24px; }
+.scenario-links a { margin-right: 16px; }
+.dual-col button, .filter-bar button { padding: 8px 24px; }
+
+/* 筛选条与页脚 */
+.filter-bar { margin: 32px 0; }
+footer { padding: 32px 48px; font-size: 14px; }
+
+@media (max-width: 768px) {
+  main { padding: 24px; }
+  .card-grid, .steps, .dual-col { grid-template-columns: 1fr; gap: 24px; }
+  .site-nav { height: auto; padding: 16px 24px; }
+  .detail-section p, main > p { max-width: none; }
+}
+
+/* =========================================================
+   第 4 轮：仅布局（首页入口分区）。配色、字体、间距不动。
+   问题：3 列网格放 4 张卡，出现 3+1 右下留空。
+   处理：三个一级栏目仍为 3 列；独立入口【全部行礼一览】改为通栏，
+        与"不属于一级导航"的定位一致。
+   ========================================================= */
+.card-grid .card-entry-all {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.card-grid .card-entry-all h3 { margin: 0; }
+.card-grid .card-entry-all p { margin: 0; max-width: none; }
