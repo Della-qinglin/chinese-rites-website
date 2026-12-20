@@ -963,6 +963,13 @@
     var cnNums = ["壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖", "拾"];
     if (pageTotal) pageTotal.textContent = cnNums[slides.length - 1] || String(slides.length);
 
+    // 首屏只加载第 1 张，其余用 data-src 占位，切到或空闲时再加载（减轻首屏网络压力）
+    function loadSlide(s) {
+      if (!s) return;
+      var im = s.querySelector("img[data-src]");
+      if (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); }
+    }
+
     // 图片缺失时显示占位牌
     slides.forEach(function (s) {
       var im = s.querySelector("img");
@@ -978,6 +985,7 @@
       var next = (n + slides.length) % slides.length;
       var prevIdx = idx;
       idx = next;
+      loadSlide(slides[next]); // 切到哪张才请求哪张大图
 
       if (instant || reduced || !slides.length) {
         slides.forEach(function (s, i) {
@@ -1080,6 +1088,17 @@
 
     go(0, true);
     start();
+
+    // 首屏渲染完成后，空闲时逐张预加载后续轮播图（不阻塞首屏）
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1200); };
+    var preloadIdx = 1;
+    function preloadNext() {
+      if (preloadIdx < slides.length) {
+        loadSlide(slides[preloadIdx++]);
+        idle(preloadNext);
+      }
+    }
+    idle(preloadNext);
 
     // hero 文字揭入：有开场 splash 时由 splash 淡出联动触发，否则（含 reduced）直接触发
     if (reduced || !document.getElementById("splash")) triggerHeroReveal();
@@ -1704,10 +1723,10 @@
         { rot: 5, h: 288 }
       ];
       fans.forEach(function (f) {
-        h += '<img class="qk-idle-stick" src="' + ROOT + 'img/qian.png" alt="" ' +
+        h += '<img class="qk-idle-stick" src="' + ROOT + 'img/qian.webp" alt="" ' +
           'style="--rot:' + f.rot + 'deg;--h:' + f.h + 'px">';
       });
-      h += '<img class="qk-idle-barrel" src="' + ROOT + 'img/tube.png" alt="">';
+      h += '<img class="qk-idle-barrel" src="' + ROOT + 'img/tube.webp" alt="">';
       h += '</div>';
       h += '<div class="qk-idle-hint">签筒已备 · 请先选定对方身份与场合</div>';
       h += '</div>';
@@ -1742,9 +1761,9 @@
       var html = '<div class="qk-stage">';
       // 竹签舞台：竹筒 + 抽出的竹签（竖排首选礼名）
       html += '<div class="qk-display">' +
-          '<div class="qk-tube" aria-hidden="true"><img src="' + ROOT + 'img/tube.png" alt=""></div>' +
+          '<div class="qk-tube" aria-hidden="true"><img src="' + ROOT + 'img/tube.webp" alt=""></div>' +
           '<div class="qk-stick" title="' + esc(first.name) + '">' +
-            '<img src="' + ROOT + 'img/qian.png" alt="">' +
+            '<img src="' + ROOT + 'img/qian.webp" alt="">' +
             '<span class="qk-stick-word">' + esc(first.name) + '</span>' +
           '</div>' +
           '<div class="qk-sign">' + esc(CN[state.relation] || "") + ' · ' +
