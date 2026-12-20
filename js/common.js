@@ -967,15 +967,22 @@
     function loadSlide(s) {
       if (!s) return;
       var im = s.querySelector("img[data-src]");
-      if (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); }
+      if (im) {
+        im.addEventListener("load", function () { s.classList.remove("no-img"); });
+        im.addEventListener("error", function () { s.classList.add("no-img"); });
+        im.src = im.getAttribute("data-src");
+        im.removeAttribute("data-src");
+        s.classList.remove("no-img"); // 开始加载即撤占位牌，避免加载期间一直显示"待补"
+      }
     }
 
-    // 图片缺失时显示占位牌
+    // 图片缺失时显示占位牌（只检测已设 src 的图；data-src 占位图尚未加载，不判定）
     slides.forEach(function (s) {
-      var im = s.querySelector("img");
+      var im = s.querySelector("img[src]");
       if (im) {
         if (im.complete && im.naturalWidth === 0) s.classList.add("no-img");
         im.addEventListener("error", function () { s.classList.add("no-img"); });
+        im.addEventListener("load", function () { s.classList.remove("no-img"); });
       }
     });
 
