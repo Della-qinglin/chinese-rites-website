@@ -1,0 +1,13 @@
+# 操作系统生成文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时 / 探针 / 备份文件
+_probe*.html
+*.tmp
+*.bak
+*~
+
+# 日志文件
+*.log

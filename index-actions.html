@@ -5,63 +5,258 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全部行礼一览｜古代中华行礼礼仪科普网站</title>
-<link rel="stylesheet" href="css/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js-reveal");</script>
+<link rel="stylesheet" href="css/style.css?v=37">
 </head>
 <body>
 <nav class="site-nav"></nav>
 <main>
-<p class="breadcrumb"><a href="index.html">首页</a> › 全部行礼一览</p><h1>全部行礼一览</h1><p>共 11 条站内收录正统行礼</p><div class="filter-bar">按场景筛选：<label><input type="checkbox" class="cat-filter" value="xiangjian"> 相见之礼</label> <label><input type="checkbox" class="cat-filter" value="rensheng"> 人生之礼</label> <label><input type="checkbox" class="cat-filter" value="suishi"> 岁时之礼</label> <button onclick="clearFilter()">清空</button></div><section class="card-grid" id="action-grid"><div class="action-card" data-cats="suishi xiangjian"><h3>拱手</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《礼记·曲礼上》</p><p><a href="actions/gongshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi xiangjian"><h3>揖礼</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《仪礼·乡饮酒礼》</p><p><a href="actions/yili.html">查看详情 →</a></p></div><div class="action-card" data-cats="xiangjian"><h3>长揖</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：后世通行说法，不引原文</p><p><a href="actions/changyi.html">查看详情 →</a></p></div><div class="action-card" data-cats="xiangjian"><h3>抱拳</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：后世通行说法，不引原文</p><p><a href="actions/baoquan.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng xiangjian"><h3>肃拜</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《礼记·少仪》</p><p><a href="actions/subai.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng xiangjian"><h3>特揖</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《周礼·夏官·司士》</p><p><a href="actions/teyi.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>稽首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《周礼·春官·大祝》</p><p><a href="actions/qishou.html">查看详情 →</a></p></div><div class="action-card" data-cats="suishi"><h3>顿首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《周礼·春官·大祝》</p><p><a href="actions/dunshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="suishi"><h3>空首</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：《周礼·春官·大祝》</p><p><a href="actions/kongshou.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>再拜</h3><p><span class="tier tier-A">礼书原文</span></p><p>出处：后世通行说法，不引原文</p><p><a href="actions/zaibai.html">查看详情 →</a></p></div><div class="action-card" data-cats="rensheng suishi"><h3>万福礼</h3><p><span class="tier tier-C">后世通行</span></p><p>出处：后世通行说法，不引原文</p><p><a href="actions/wanfu.html">查看详情 →</a></p></div></section></main>
+<p class="breadcrumb"><a href="index.html">首页</a> › 全部行礼一览</p>
+
+<header class="page-head">
+<p class="page-kicker">行礼一览</p>
+<h1>全部行礼一览</h1>
+<p>共 11 条站内收录正统行礼，按所属场景分组。可按类别筛选，也可用导航搜索。</p>
+</header>
+<p class="note" id="resultCount" aria-live="polite"></p>
+
+<div class="chip-bar">
+<span class="note">按场景筛选：</span>
+<label class="chip is-on"><input type="checkbox" class="cat-filter" value="xiangjian">相见之礼</label>
+<label class="chip is-on"><input type="checkbox" class="cat-filter" value="rensheng">人生之礼</label>
+<label class="chip is-on"><input type="checkbox" class="cat-filter" value="suishi">岁时之礼</label>
+<button class="chip-reset" type="button" onclick="clearFilter()">清空</button>
+</div>
+
+<div class="legend">
+<span class="legend-label">考据等级筛选：</span>
+<label class="tier-chip is-on"><input type="checkbox" class="tier-filter" value="A" checked><span class="tier tier-A">礼书原文</span></label>
+<label class="tier-chip is-on"><input type="checkbox" class="tier-filter" value="B" checked><span class="tier tier-B">历代注疏</span></label>
+<label class="tier-chip is-on"><input type="checkbox" class="tier-filter" value="C" checked><span class="tier tier-C">后世通行</span></label>
+<button class="chip-reset tier-reset" type="button" onclick="resetTier()">全选</button>
+</div>
+
+<div id="gallery"></div>
+<div id="no-result" class="note" style="display:none;">未找到匹配的行礼，建议浏览全部行礼一览。</div>
+</main>
 <footer></footer>
 <script src="data.js"></script>
-<script src="js/common.js"></script>
+<script src="js/common.js?v=28"></script>
 <script>
+// 搜索关键词归一化 + 命中高亮（错字容错沿用下方 fuzzyMatch）
+var KW_MAP = { "供": "拱", "首": "手", "依": "揖" };
+var activeKeyword = "";
+var activeQuery = "";
+function normKw(kw) {
+  return (kw || "").split("").map(function (ch) { return KW_MAP[ch] || ch; }).join("");
+}
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function markName(name, kw) {
+  var i = kw ? name.indexOf(kw) : -1;
+  if (i === -1) return escHtml(name);
+  return escHtml(name.slice(0, i)) + "<mark>" + escHtml(kw) + "</mark>" + escHtml(name.slice(i + kw.length));
+}
+
+// 由 data.js 生成分组画廊：每条行礼只出现在其“首个场景所属类别”的分组里，避免重复
 window.pageInit = function () {
-  var q = new URLSearchParams(location.search).get("q");
-  if (q) {
-    var inp = document.getElementById("nav-q");
-    if (inp) inp.value = q;
-    var hero = document.getElementById("hero-q");
-    if (hero) hero.value = q;
-  }
-  applyFilter(q);
+  activeQuery = new URLSearchParams(location.search).get("q") || "";
+  activeKeyword = normKw(activeQuery);
+  var nav = document.getElementById("nav-q");
+  if (activeQuery && nav) nav.value = activeQuery;
+  buildGallery();
+  buildViewToggle();
   document.querySelectorAll(".cat-filter").forEach(function (cb) {
-    cb.addEventListener("change", function () { applyFilter(); });
+    cb.addEventListener("change", function () {
+      cb.closest(".chip").classList.toggle("is-on", cb.checked);
+      applyFilter(activeQuery);
+    });
+  });
+  // 方案3：考据等级筛选（与场景筛选取交集）
+  document.querySelectorAll(".tier-filter").forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      cb.closest(".tier-chip").classList.toggle("is-on", cb.checked);
+      applyFilter(activeQuery);
+    });
+  });
+  applyFilter(activeQuery);
+  var nrHost = document.getElementById("no-result");
+  if (nrHost) nrHost.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".nr-suggest") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-kw");
+    activeQuery = k;
+    activeKeyword = normKw(k);
+    var nav = document.getElementById("nav-q");
+    if (nav) nav.value = k;
+    applyFilter(activeQuery);
   });
 };
+
+function firstCatOf(a) {
+  var s = window.D.scenes.filter(function (x) { return x.actions.indexOf(a.id) !== -1; })[0];
+  return s ? s.cat : "xiangjian";
+}
+function bookOf(a) {
+  var s = (a.sources || []).filter(function (x) { return x.book; })[0];
+  return s ? "《" + s.book + "·" + s.chapter + "》" : "后世通行说法";
+}
+function cardHtml(a) {
+  var cats = window.D.scenes
+    .filter(function (s) { return s.actions.indexOf(a.id) !== -1; })
+    .map(function (s) { return s.cat; })
+    .filter(function (v, i, arr) { return arr.indexOf(v) === i; })
+    .join(" ");
+  var search = a.name + " " + a.intro + " " + bookOf(a) + " " + window.D.tierText[a.tier];
+  return '<a class="action-card media-card reveal" data-cats="' + cats + '" data-tier="' + a.tier + '" data-search="' +
+    search.replace(/"/g, "&quot;") + '" href="actions/' + a.id + '.html">' +
+    '<div class="mc-figure"><div class="mc-ph">待补：' + a.name + ' 示范图，4:3，1200×900</div>' +
+    '<img src="img/actions/' + a.id + '-main.jpg" alt="' + a.name + '示范图" loading="lazy" decoding="async" onload="this.parentNode.classList.add(\'has-img\')" onerror="this.style.display=\'none\'"></div>' +
+    '<div class="mc-body"><h3 class="mc-title">' + markName(a.name, activeKeyword) + '</h3>' +
+    '<p class="mc-desc">' + bookOf(a) + '</p>' +
+    '<div class="mc-foot"><span class="tier tier-' + a.tier + '">' + window.D.tierText[a.tier] + '</span>' +
+    '<span class="more-link">查看详情<span class="fish"></span></span></div></div></a>';
+}
+function buildGallery() {
+  var host = document.getElementById("gallery");
+  var html = "";
+  window.D.categories.forEach(function (c) {
+    var list = window.D.actions.filter(function (a) { return firstCatOf(a) === c.id; });
+    if (!list.length) return;
+    html += '<div class="action-group" data-group="' + c.id + '">' +
+      '<div class="section-head"><div class="sh-title"><span class="orn"></span>' + c.name +
+      '<span class="orn orn-r"></span></div><span class="note">' + list.length + ' 条</span></div>' +
+      '<section class="card-grid">' + list.map(cardHtml).join("") + '</section></div>';
+  });
+  host.innerHTML = html;
+}
 function applyFilter(keyword) {
-  var checked = Array.from(document.querySelectorAll(".cat-filter:checked")).map(function (c) { return c.value; });
-  var cards = document.querySelectorAll(".action-card");
+  var checked = Array.prototype.slice.call(document.querySelectorAll(".cat-filter:checked"))
+    .map(function (c) { return c.value; });
+  // 方案3：三个等级默认全选，故「全选=不过滤」；取消部分则按所选等级取交集
+  var tierBoxes = Array.prototype.slice.call(document.querySelectorAll(".tier-filter"));
+  var tierChecked = tierBoxes.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+  var tierFiltered = tierChecked.length < tierBoxes.length;
   var found = 0;
-  cards.forEach(function (card) {
-    var cats = card.getAttribute("data-cats").split(" ");
+  document.querySelectorAll(".action-card").forEach(function (card) {
+    var cats = (card.getAttribute("data-cats") || "").split(" ");
     var catOk = checked.length === 0 || checked.some(function (c) { return cats.indexOf(c) !== -1; });
-    var text = card.textContent;
+    var tierOk = !tierFiltered || tierChecked.indexOf(card.getAttribute("data-tier")) !== -1;
+    var text = (card.getAttribute("data-search") || "") + " " + card.textContent;
     var kwOk = !keyword || text.indexOf(keyword) !== -1 || fuzzyMatch(keyword, text);
-    if (catOk && kwOk) { card.style.display = ""; found++; }
+    if (catOk && tierOk && kwOk) { card.style.display = ""; found++; }
     else { card.style.display = "none"; }
   });
-  var grid = document.getElementById("action-grid");
-  if (found === 0) {
-    if (!document.getElementById("no-result")) {
-      var d = document.createElement("div");
-      d.id = "no-result";
-      d.textContent = "未找到匹配的行礼，建议浏览全部行礼一览。";
-      grid.appendChild(d);
+  document.querySelectorAll(".action-group").forEach(function (g) {
+    var n = g.querySelectorAll(".action-card").length;
+    var shown = Array.prototype.slice.call(g.querySelectorAll(".action-card")).filter(function (c) {
+      return c.style.display !== "none";
+    }).length;
+    g.style.display = (n && shown === 0) ? "none" : "";
+  });
+  var nr = document.getElementById("no-result");
+  if (nr) {
+    if (found === 0) {
+      nr.style.display = "";
+      if (!keyword) {
+        nr.textContent = "当前筛选条件下暂无行礼，试试放宽场景或考据等级条件。";
+      } else {
+        nr.innerHTML = "未找到「" + escHtml(keyword) + "」，试试：" +
+          ["拱手", "揖礼", "稽首"].map(function (k) {
+            return '<button type="button" class="nr-suggest" data-kw="' + k + '">' + k + "</button>";
+          }).join(" / ");
+      }
+    } else {
+      nr.style.display = "none";
     }
-  } else {
-    var nr = document.getElementById("no-result");
-    if (nr) nr.remove();
+  }
+  var rc = document.getElementById("resultCount");
+  if (rc) {
+    var total = document.querySelectorAll(".action-card").length;
+    rc.textContent = keyword
+      ? "找到 " + found + " 条匹配 / 共 " + total + " 条"
+      : "共 " + total + " 条行礼";
   }
 }
 function fuzzyMatch(kw, text) {
-  // 简单容错：去掉常见错字后子串匹配
-  var map = { "供": "拱", "首": "手", "依": "揖" };
-  var k = kw.split("").map(function (ch) { return map[ch] || ch; }).join("");
-  return text.indexOf(k) !== -1;
+  // 简单容错：归一化常见错字后子串匹配（与高亮共用 KW_MAP）
+  return text.indexOf(normKw(kw)) !== -1;
 }
 function clearFilter() {
-  document.querySelectorAll(".cat-filter").forEach(function (cb) { cb.checked = false; });
+  document.querySelectorAll(".cat-filter").forEach(function (cb) {
+    cb.checked = false;
+    cb.closest(".chip").classList.remove("is-on");
+  });
   applyFilter();
+}
+// 方案3：考据等级一键全选
+function resetTier() {
+  document.querySelectorAll(".tier-filter").forEach(function (cb) {
+    cb.checked = true;
+    cb.closest(".tier-chip").classList.add("is-on");
+  });
+  applyFilter(activeQuery);
+}
+
+// ---------- 网格 / 列表 切换（FLIP 过渡，仅本页） ----------
+function buildViewToggle() {
+  var bar = document.querySelector(".chip-bar");
+  if (!bar) return;
+  var wrap = document.createElement("div");
+  wrap.className = "view-toggle";
+  wrap.innerHTML =
+    '<button type="button" class="is-on" data-view="grid" aria-pressed="true">网格</button>' +
+    '<button type="button" data-view="list" aria-pressed="false">列表</button>';
+  bar.appendChild(wrap);
+  wrap.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () { setView(btn.getAttribute("data-view")); });
+  });
+}
+function setView(view) {
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cards = [];
+  if (!reduced) {
+    document.querySelectorAll(".action-card").forEach(function (c) {
+      if (c.style.display !== "none") cards.push({ el: c, rect: c.getBoundingClientRect() });
+    });
+  }
+  document.querySelectorAll(".card-grid").forEach(function (g) {
+    g.classList.toggle("is-list", view === "list");
+  });
+  document.querySelectorAll(".view-toggle button").forEach(function (b) {
+    var on = b.getAttribute("data-view") === view;
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (reduced) return;
+  requestAnimationFrame(function () {
+    cards.forEach(function (item) {
+      var el = item.el;
+      if (el.style.display === "none") return;
+      var nr = el.getBoundingClientRect();
+      var dx = item.rect.left - nr.left;
+      var dy = item.rect.top - nr.top;
+      var sx = nr.width ? item.rect.width / nr.width : 1;
+      var sy = nr.height ? item.rect.height / nr.height : 1;
+      el.style.transition = "none";
+      el.style.transformOrigin = "top left";
+      el.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")";
+    });
+    requestAnimationFrame(function () {
+      cards.forEach(function (item) {
+        var el = item.el;
+        el.style.transition = "transform .45s cubic-bezier(.22,.61,.36,1)";
+        el.style.transform = "";
+      });
+      setTimeout(function () {
+        cards.forEach(function (item) {
+          item.el.style.transition = "";
+          item.el.style.transformOrigin = "";
+        });
+      }, 500);
+    });
+  });
 }
 </script>
 </body>

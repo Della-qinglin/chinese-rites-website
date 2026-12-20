@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六面图鉴｜古代中华行礼礼仪科普网站</title>
+<link rel="stylesheet" href="css/style.css?v=37">
+<style>
+/* ============================================================
+   六面图鉴：滚动驱动的 3D 立方体画廊
+   交互骨架参考特效存档（Six Faces），视觉按 design.md 宣纸墨色风重做：
+   - 字体/配色全部用站内变量，不引入外部字体
+   - 图片用站内 img/actions/{id}-main.jpg，无新素材
+   - 原生滚动驱动角度，不劫持滚轮
+   - reduced-motion 降级为静态九宫卡片
+   ============================================================ */
+html, body { background: var(--bg); }
+body { overflow-x: hidden; }
+footer { position: relative; z-index: 2; }
+
+/* ---- 固定舞台 ---- */
+#atlas-scene {
+  position: fixed; inset: 0; z-index: 0;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1200px; pointer-events: none;
+}
+#atlas-cube {
+  --s: min(56vw, 56vh, 440px);
+  width: var(--s); height: var(--s);
+  position: relative; transform-style: preserve-3d;
+  transform: rotateX(90deg) rotateY(0deg); will-change: transform;
+}
+.atlas-face {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow-1);
+}
+/* 转动时随角度移动的柔和扫光：只叠一层半透明渐变，不遮挡示范图 */
+.atlas-face::after {
+  content: "";
+  position: absolute; inset: 0; z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .17) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: var(--sweep, 50%) 0;
+}
+.atlas-face img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: center 42%; display: block;
+}
+.atlas-face-ph {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 12px 0; text-align: center;
+  font-family: var(--font-title); font-size: 22px; letter-spacing: 4px;
+  color: var(--text); background: linear-gradient(0deg, var(--bg) 62%, transparent);
+}
+.atlas-face:has(img) .atlas-face-ph { display: none; }
+.atlas-face[data-face="front"]  { transform: translateZ(calc(var(--s) / 2)); }
+.atlas-face[data-face="back"]   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.atlas-face[data-face="right"]  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.atlas-face[data-face="left"]   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.atlas-face[data-face="top"]    { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.atlas-face[data-face="bottom"] { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+
+/* ---- HUD 进度 ---- */
+#atlas-hud {
+  position: fixed; top: 88px; right: 32px; z-index: 3;
+  text-align: right; font-size: 13px; letter-spacing: 2px; color: var(--text-sub);
+}
+#atlas-hud .pct { font-family: var(--font-title); font-size: 20px; color: var(--text); letter-spacing: 1px; }
+#atlas-hud .bar { width: 120px; height: 2px; background: var(--line); margin: 8px 0 0 auto; position: relative; overflow: hidden; }
+#atlas-hud .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+#atlas-hud .cur { margin-top: 8px; color: var(--accent); font-family: var(--font-title); font-size: 14px; }
+
+/* ---- 左侧圆点导航 ---- */
+#atlas-strip { position: fixed; left: 32px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 14px; }
+#atlas-strip a { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--text-sub); background: transparent; transition: background .2s, transform .2s; }
+#atlas-strip a:hover { transform: scale(1.3); }
+#atlas-strip a.active { background: var(--accent); border-color: var(--accent); }
+
+/* ---- 左下角图注 ---- */
+#atlas-caption { position: fixed; left: 32px; bottom: 32px; z-index: 3; }
+#atlas-caption .num { font-family: var(--font-title); font-size: 44px; line-height: 1; color: var(--line); }
+#atlas-caption .name { font-family: var(--font-title); font-size: 16px; letter-spacing: 3px; color: var(--text-sub); margin-top: 4px; }
+
+/* ---- 滚动内容 ---- */
+#atlas-scroll { position: relative; z-index: 1; }
+#atlas-scroll section { min-height: 100vh; display: flex; align-items: center; padding: 96px 120px; }
+#atlas-scroll section:nth-child(even) { justify-content: flex-end; }
+.atlas-card {
+  max-width: 380px; padding: 28px 26px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: var(--shadow-1);
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.atlas-card.in { opacity: 1; transform: none; }
+.atlas-card .tag { font-size: 13px; letter-spacing: 3px; color: var(--accent); margin-bottom: 14px; }
+.atlas-card h2 { margin: 0 0 14px; font-family: var(--font-title); font-size: 34px; line-height: 1.2; color: var(--text); letter-spacing: 2px; }
+.atlas-card p { margin: 0; font-size: 15px; line-height: 1.9; color: var(--text); }
+.atlas-card .src { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--text-sub); }
+.atlas-card .more { display: inline-block; margin-top: 18px; padding: 8px 18px; background: var(--accent); color: #fff; border-radius: 4px; font-size: 14px; }
+.atlas-card .more:hover { color: #fff; filter: brightness(1.08); }
+.atlas-static-img { display: none; }
+
+/* ---- 移动端 ---- */
+@media (max-width: 900px) {
+  #atlas-cube { --s: min(72vw, 46vh, 320px); }
+  #atlas-scroll section,
+  #atlas-scroll section:nth-child(even) { min-height: 118vh; justify-content: center; align-items: flex-end; padding: 24px 20px 72px; }
+  .atlas-card { max-width: 100%; padding: 20px 18px; }
+  .atlas-card h2 { font-size: 26px; }
+  /* 圆点改到底部横排，避免竖排挡住立方体 */
+  #atlas-strip { left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; gap: 12px; }
+  #atlas-strip a { width: 7px; height: 7px; }
+  #atlas-hud { top: 74px; right: 14px; }
+  #atlas-hud .bar { width: 80px; }
+  #atlas-hud .cur { display: none; }
+  #atlas-caption { left: 14px; bottom: 46px; }
+  #atlas-caption .num { font-size: 28px; }
+  #atlas-caption .name { font-size: 13px; }
+}
+
+/* ---- reduced-motion：不翻转，退化为静态图文网格 ---- */
+@media (prefers-reduced-motion: reduce) {
+  #atlas-scene, #atlas-hud, #atlas-strip, #atlas-caption { display: none !important; }
+  #atlas-scroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 32px 20px; max-width: 1100px; margin: 0 auto; }
+  #atlas-scroll section { min-height: 0; display: block; padding: 0; }
+  .atlas-card { opacity: 1; transform: none; max-width: 100%; }
+  .atlas-static-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; object-position: center 42%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+<nav class="site-nav"></nav>
+
+<div id="atlas-scene" aria-hidden="true">
+  <div id="atlas-cube">
+    <div class="atlas-face" data-face="top"><span class="atlas-face-ph">拱手</span></div>
+    <div class="atlas-face" data-face="front"><span class="atlas-face-ph">揖礼</span></div>
+    <div class="atlas-face" data-face="right"><span class="atlas-face-ph">长揖</span></div>
+    <div class="atlas-face" data-face="back"><span class="atlas-face-ph">抱拳</span></div>
+    <div class="atlas-face" data-face="left"><span class="atlas-face-ph">稽首</span></div>
+    <div class="atlas-face" data-face="bottom"><span class="atlas-face-ph">万福礼</span></div>
+  </div>
+</div>
+
+<div id="atlas-hud">
+  <div class="pct" id="at-pct">000%</div>
+  <div class="bar"><div class="fill" id="at-fill"></div></div>
+  <div class="cur" id="at-cur">拱手</div>
+</div>
+<div id="atlas-strip"></div>
+<div id="atlas-caption"><div class="num" id="at-num">01</div><div class="name" id="at-name">拱手</div></div>
+
+<div id="atlas-scroll">
+  <section id="s0"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="拱手示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/gongshou.html">查看完整版 →</a></div></section>
+  <section id="s1"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="揖礼示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/yili.html">查看完整版 →</a></div></section>
+  <section id="s2"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="长揖示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/changyi.html">查看完整版 →</a></div></section>
+  <section id="s3"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="抱拳示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/baoquan.html">查看完整版 →</a></div></section>
+  <section id="s4"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="稽首示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/qishou.html">查看完整版 →</a></div></section>
+  <section id="s5"><div class="atlas-card"><img class="atlas-static-img" decoding="async" alt="万福礼示范图"><div class="tag"></div><h2></h2><p></p><div class="src"></div><a class="more" href="actions/wanfu.html">查看完整版 →</a></div></section>
+</div>
+
+<footer></footer>
+<script src="data.js"></script>
+<script src="js/common.js?v=28"></script>
+<script>
+(function () {
+  var D = window.SITE_DATA;
+  if (!D) return;
+  var IDS = ["gongshou", "yili", "changyi", "baoquan", "qishou", "wanfu"];
+  var FACES = ["top", "front", "right", "back", "left", "bottom"];
+  var byId = {};
+  D.actions.forEach(function (a) { byId[a.id] = a; });
+
+  // 卡片文案 + 六面图 + 静态降级图，全部来自站内数据/素材
+  var cards = document.querySelectorAll("#atlas-scroll section");
+  IDS.forEach(function (id, i) {
+    var a = byId[id];
+    if (!a) return;
+    var card = cards[i];
+    card.querySelector(".tag").textContent = (D.tierText[a.tier] || a.tier) + " · 六面图鉴";
+    card.querySelector("h2").textContent = a.name;
+    card.querySelector("p").textContent = a.intro;
+    var src = a.sources && a.sources[0];
+    card.querySelector(".src").textContent = src
+      ? "《" + src.book + "·" + src.chapter + "》" + src.quote
+      : (a.sourceNote || "");
+    // 揖礼用女式示范图（-f.jpg），其余五面仍用默认男式图（-main.jpg）
+    var imgSrc = "img/actions/" + id + (id === "yili" ? "-f.jpg" : "-main.jpg");
+    var faceImg = document.createElement("img");
+    faceImg.src = imgSrc;
+    faceImg.alt = a.name + "示范图";
+    document.querySelector('.atlas-face[data-face="' + FACES[i] + '"]').appendChild(faceImg);
+    card.querySelector(".atlas-static-img").src = imgSrc;
+  });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return; // 静态网格由 CSS 接管
+
+  var cube = document.getElementById("atlas-cube");
+  var pct = document.getElementById("at-pct");
+  var fill = document.getElementById("at-fill");
+  var cur = document.getElementById("at-cur");
+  var num = document.getElementById("at-num");
+  var nameEl = document.getElementById("at-name");
+  var strip = document.getElementById("atlas-strip");
+  var sections = [].slice.call(cards);
+
+  // 圆点导航
+  var dots = IDS.map(function (id, i) {
+    var a = document.createElement("a");
+    a.href = "#s" + i;
+    a.title = byId[id] ? byId[id].name : id;
+    if (i === 0) a.className = "active";
+    strip.appendChild(a);
+    return a;
+  });
+
+  var STOPS = [
+    { rx: 90, ry: 0 }, { rx: 0, ry: 0 }, { rx: 0, ry: -90 },
+    { rx: 0, ry: -180 }, { rx: 0, ry: -270 }, { rx: -90, ry: -360 }
+  ];
+  var N = STOPS.length;
+  var easeIO = function (t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; };
+  var setTransform = function (s) {
+    var t = s * (N - 1);
+    var i = Math.min(N - 2, Math.max(0, Math.floor(t)));
+    var f = easeIO(t - i);
+    var a = STOPS[i], b = STOPS[i + 1];
+    var ry = a.ry + (b.ry - a.ry) * f;
+    cube.style.transform = "rotateX(" + (a.rx + (b.rx - a.rx) * f) + "deg) rotateY(" + ry + "deg)";
+    // 扫光随立方体转角移动：把归一化角度写成变量，面层 ::after 读取它
+    cube.style.setProperty("--sweep", ((((ry % 360) + 360) % 360) / 360 * 100).toFixed(1) + "%");
+  };
+
+  var sectionTops = [];
+  var scrollBase = 0, scrollSpan = 1;
+  var measure = function () {
+    sectionTops = sections.map(function (s) { return s.getBoundingClientRect().top + window.scrollY; });
+    // 用首末 section 的顶部作区间，避免页脚拉长分母导致最后一面转不到位
+    scrollBase = sectionTops[0] || 0;
+    scrollSpan = Math.max(1, (sectionTops[sectionTops.length - 1] || scrollBase + 1) - scrollBase);
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(measure);
+    ro.observe(document.documentElement);
+  }
+
+  var sectionIndex = function (y) {
+    var mid = y + window.innerHeight * 0.5, idx = 0;
+    for (var i = 0; i < sectionTops.length; i++) if (mid >= sectionTops[i]) idx = i;
+    return Math.min(N - 1, idx);
+  };
+
+  var lastIdx = -1;
+  var render = function (s) {
+    setTransform(s);
+    var p = Math.round(s * 100);
+    pct.textContent = String(p).padStart(3, "0") + "%";
+    fill.style.width = p + "%";
+    var idx = sectionIndex(window.scrollY);
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      var a = byId[IDS[idx]];
+      var nm = a ? a.name : "";
+      cur.textContent = nm; nameEl.textContent = nm;
+      num.textContent = String(idx + 1).padStart(2, "0");
+      dots.forEach(function (d, i) { d.classList.toggle("active", i === idx); });
+    }
+  };
+
+  var tgt = 0, smooth = 0, last = performance.now();
+  var frame = function (now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    tgt = Math.max(0, Math.min(1, (window.scrollY - scrollBase) / scrollSpan));
+    smooth += (tgt - smooth) * (1 - Math.exp(-dt * 8));
+    render(smooth);
+  };
+  requestAnimationFrame(frame);
+
+  // 切面：平滑滚动到第 i 面（圆点 / 键盘 / 触摸共用）
+  var anim = null;
+  function goFace(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var target = sections[i];
+    if (!target) return;
+    if (anim) cancelAnimationFrame(anim);
+    var startY = window.scrollY;
+    var diff = sectionTops[i] - startY;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { window.scrollTo(0, sectionTops[i]); return; }
+    var t0 = performance.now();
+    var tick = function (now) {
+      var p = Math.min(1, (now - t0) / 700);
+      var e2 = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + diff * e2);
+      if (p < 1) anim = requestAnimationFrame(tick); else anim = null;
+    };
+    anim = requestAnimationFrame(tick);
+  }
+  function currentFace() { return sectionIndex(window.scrollY); }
+
+  // 圆点平滑滚动（原生 scrollTo，不劫持滚轮）
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("#atlas-strip a") : null;
+    if (!a) return;
+    e.preventDefault();
+    var idx = IDS.indexOf((a.getAttribute("href") || "").replace("#s", ""));
+    if (idx >= 0) goFace(idx);
+  });
+
+  // 键盘：← → 切面、Home/End 首尾、1~6 直达
+  document.addEventListener("keydown", function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
+    var i = currentFace();
+    if (e.key === "ArrowRight") { e.preventDefault(); goFace(i + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goFace(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goFace(0); }
+    else if (e.key === "End") { e.preventDefault(); goFace(N - 1); }
+    else if (/^[1-6]$/.test(e.key)) { e.preventDefault(); goFace(parseInt(e.key, 10) - 1); }
+  });
+
+  // 触摸：左右滑动切到相邻面
+  var tx = 0, ty = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches.length) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      goFace(currentFace() + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  // 卡片进入视口淡入
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(function (c) { io.observe(c.querySelector(".atlas-card")); });
+  } else {
+    cards.forEach(function (c) { c.querySelector(".atlas-card").classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>

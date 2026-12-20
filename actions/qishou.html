@@ -5,36 +5,48 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>稽首｜古代中华行礼礼仪科普网站</title>
-<link rel="stylesheet" href="../css/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js-reveal");</script>
+<link rel="stylesheet" href="../css/style.css?v=37">
 </head>
 <body data-page="action" data-id="qishou">
 <nav class="site-nav"></nav>
 <main>
 <p class="breadcrumb" id="d-breadcrumb"></p>
-<h1 id="d-title"></h1>
-<p class="cats" id="d-cats"></p>
-
-<div class="detail-section"><h2>礼仪简介</h2><p id="d-intro"></p></div>
-
-<div class="detail-section"><h2>可信度标签</h2><p id="d-tier"></p><p class="note" id="d-tiernote"></p></div>
-
-<div class="detail-section"><h2>示范与出处</h2><div class="dual-col">
-<div><h3>示范图 / GIF</h3><div class="figure-placeholder">待补：稽首示范图，4:3，1200×900</div>
+<header class="action-hero">
+<h1 class="ah-title" id="d-title"></h1>
+<p class="ah-cats" id="d-cats"></p>
+<div class="ah-tier"><span id="d-tier"></span><a class="more-link" href="../index-actions.html">返回一览<span class="fish"></span></a></div>
+</header>
+<div class="detail-layout">
+<div class="detail-main">
+<div class="detail-section" id="sec-intro"><h2>礼仪简介</h2><p id="d-intro"></p></div>
+<div class="detail-section" id="sec-tier"><h2>可信度标签</h2><p class="note" id="d-tiernote"></p></div>
+<div class="detail-section" id="sec-source"><h2>示范与出处</h2>
+<div class="dual-col dual-col-stack">
+<div><h3>示范图</h3><div class="detail-figs"><figure><img src="../img/actions/qishou-main.jpg" alt="qishou男式示范图" loading="lazy" decoding="async"><figcaption>男式</figcaption></figure><figure><img src="../img/actions/qishou-f.jpg" alt="qishou女式示范图" loading="lazy" decoding="async"><figcaption>女式</figcaption></figure></div>
 <p class="note">动作示意图仅示意动作要领，非文物影像，非历史原貌复原。</p></div>
 <div><h3>古籍原文与史料出处</h3><div id="d-sources"></div>
 <p><button onclick="copySource()">一键复制出处</button></p></div>
 </div></div>
-
-<div class="detail-section"><h2>分步图解</h2><div class="steps" id="d-steps"></div></div>
-
-<div class="detail-section"><h2>适用场景</h2><div class="scenario-links" id="d-scenes"></div></div>
-
-<div class="detail-section"><h2>今天怎么理解</h2>
+<div class="detail-section" id="sec-steps"><h2>分步图解</h2><ol class="timeline" id="d-steps"></ol></div>
+<div class="detail-section" id="sec-scenes"><h2>适用场景</h2><div class="scenario-links" id="d-scenes"></div></div>
+<div class="detail-section" id="sec-modern"><h2>今天怎么理解</h2>
 <p><strong>古代含义：</strong><span id="d-ancient"></span></p>
 <p><strong>现代用法：</strong><span id="d-modern"></span></p></div>
+</div>
+<aside class="toc">
+<h2>目录</h2>
+<a href="#sec-intro">礼仪简介</a>
+<a href="#sec-tier">可信度标签</a>
+<a href="#sec-source">示范与出处</a>
+<a href="#sec-steps">分步图解</a>
+<a href="#sec-scenes">适用场景</a>
+<a href="#sec-modern">今天怎么理解</a>
+</aside>
+</div>
 </main>
 <footer></footer>
 <script src="../data.js"></script>
-<script src="../js/common.js"></script>
+<script src="../js/common.js?v=28"></script>
 </body>
 </html>

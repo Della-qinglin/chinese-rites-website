@@ -5,23 +5,127 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>首页｜古代中华行礼礼仪科普网站</title>
-<link rel="stylesheet" href="css/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js-reveal");</script>
+<link rel="stylesheet" href="css/style.css?v=37">
+<noscript><style>.splash{display:none!important}</style></noscript>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+<span class="splash-bg"></span>
+<span class="splash-frost"></span>
+<span class="splash-panel"></span>
+<div class="splash-inner">
+<div class="splash-title-row"><span class="splash-title">古礼</span><span class="splash-seal"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><filter id="sealRough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><rect x="9" y="9" width="82" height="82" rx="9" fill="#B23425" filter="url(#sealRough)"/><path d="M29.6 23.8 29.1 24.2C30.6 26.2 32.2 29.4 32.4 32.1C36.9 36.1 42.4 27.3 29.6 23.8ZM70.9 68.0 68.0 72.1H61.9C63.8 70.5 65.8 68.7 67.2 67.2C68.4 67.3 69.0 66.9 69.3 66.3L63.2 64.1C62.5 66.5 61.3 69.7 60.1 72.1H52.7C55.4 71.8 56.9 67.2 49.3 64.7C49.8 64.4 50.1 64.2 50.1 64.1V62.9H65.8V64.6H66.7C69.1 64.6 70.7 63.8 70.7 63.6V56.5C71.8 56.3 72.3 56.0 72.7 55.5L68.0 52.0L65.7 54.6H50.7L45.4 52.5V65.2H46.2C47.1 65.2 47.9 65.1 48.5 65.0C49.4 66.6 50.3 69.1 50.3 71.2C51.0 71.8 51.7 72.1 52.4 72.1H39.3L39.8 73.7H74.9C75.6 73.7 76.2 73.5 76.4 72.8C74.4 70.8 70.9 68.0 70.9 68.0ZM50.1 61.3V56.2H65.8V61.3ZM43.9 28.2V48.3H44.7C47.1 48.3 48.5 47.4 48.5 47.1V46.2H67.5V47.5H68.3C69.0 47.5 69.7 47.4 70.2 47.3L68.3 49.7H41.3L41.8 51.3H74.1C74.9 51.3 75.4 51.1 75.5 50.4C74.1 49.2 72.2 47.6 71.3 47.0C71.9 46.7 72.3 46.4 72.3 46.3V32.2C73.4 32.0 74.0 31.7 74.4 31.2L69.5 27.6L67.2 30.3H63.3V25.9C64.4 25.7 64.8 25.2 65.0 24.6L59.6 24.0V30.3H55.8V25.8C56.8 25.6 57.3 25.2 57.3 24.6L52.1 24.0V30.3H49.2ZM36.2 74.4V49.7C37.6 51.6 38.9 54.0 39.2 55.9C41.9 58.1 44.5 54.8 41.8 51.3C40.8 50.1 39.0 48.7 36.2 47.6V46.4C38.1 43.6 39.6 40.7 40.8 38.0C42.0 37.9 42.7 37.8 43.2 37.3L38.1 32.5L35.2 35.4H24.3L24.8 37.0H35.4C33.4 44.0 28.7 52.6 23.6 58.5L24.2 59.0C26.6 57.2 29.1 55.0 31.2 52.7V76.2H32.1C34.5 76.2 36.2 74.9 36.2 74.4ZM59.6 44.6H55.8V38.9H59.6ZM63.3 44.6V38.9H67.5V44.6ZM59.6 31.9V37.2H55.8V31.9ZM63.3 31.9H67.5V37.2H63.3ZM52.1 44.6H48.5V38.9H52.1ZM52.1 31.9V37.2H48.5V31.9Z" fill="#F7F4ED"/></svg></span></div>
+<span class="splash-rule"></span>
+<span class="splash-sub">中华正统行礼</span>
+</div>
+</div>
 <nav class="site-nav"></nav>
-<main>
-<section class="hero" style="border:1px solid #ccc;padding:32px;text-align:center;margin-bottom:24px;">
-<img class="hero-bg" src="img/hero-home.jpg" alt="竹简、青铜爵与笔墨砚台的水墨静物">
-<h1>古礼 · 查阅中华正统行礼礼仪</h1>
-<p>站内所收录行礼均有史料出处</p>
-<form onsubmit="return goSearch(event)" style="margin-top:16px;">
-<input type="text" id="hero-q" placeholder="搜索关键词：拱手、揖礼、稽首..." style="width:320px;padding:8px;">
-<button type="submit" style="padding:8px 16px;">搜索</button>
-</form>
+
+<!-- 首屏轮播：4 张图，图片未到位时显示占位牌 -->
+<section class="hero-carousel" id="heroCarousel" aria-roledescription="轮播">
+<div class="hc-track">
+<div class="hc-slide is-on" data-side="right" data-ph="待补：轮播图 1，16:9，1920×1080"><img src="img/hero/slide-1.jpg" alt="古礼首屏图一"></div>
+<div class="hc-slide" data-side="right" data-ph="待补：轮播图 2，16:9，1920×1080"><img src="img/hero/slide-2.jpg" alt="古礼首屏图二"></div>
+<div class="hc-slide" data-side="left" data-ph="待补：轮播图 3，16:9，1920×1080"><img src="img/hero/slide-3.jpg" alt="古礼首屏图三"></div>
+<div class="hc-slide" data-side="left" data-ph="待补：轮播图 4，16:9，1920×1080"><img src="img/hero/slide-4.jpg" alt="古礼首屏图四"></div>
+</div>
+<div class="hc-overlay">
+<div class="hc-overlay-inner">
+<p class="hc-kicker">中华礼仪</p>
+<h1 class="hc-title"><span class="hc-title-prefix">古礼 · </span>查阅中华正统行礼礼仪</h1>
+<p class="hc-sub">站内所收录行礼均有史料出处<br><span class="hc-sub-text" id="hcSubText">拱手 · 立于庭</span></p>
+<nav class="hc-entry" aria-label="快捷入口">
+<a class="hc-entry-link hc-entry-main" href="index-actions.html">浏览全部行礼</a>
+<span class="hc-entry-sep" aria-hidden="true">｜</span>
+<a class="hc-entry-link" href="atlas.html">六面图鉴</a>
+</nav>
+</div>
+</div>
+<button class="hc-prev" type="button" aria-label="上一张">‹</button>
+<button class="hc-next" type="button" aria-label="下一张">›</button>
+<div class="hc-progress" aria-hidden="true">
+<span class="hc-page-num" id="hcPageNum">壹</span><span class="hc-page-sep">/</span><span class="hc-page-total" id="hcPageTotal">肆</span>
+<div class="hc-dots"></div>
+</div>
+<a class="hc-scroll-hint" href="#xiangjian" aria-label="向下浏览">
+  <span class="hc-scroll-arrow" aria-hidden="true"></span>
+  <span>向下浏览</span>
+</a>
 </section>
-<section class="card-grid"><div class="card" id="xiangjian"><h3>相见之礼</h3><p>人与人会面的行礼动作、交际规则</p><p>场景：<a href="scenes/peers.html">平辈相见</a>、<a href="scenes/elders.html">拜见尊长</a></p></div><div class="card" id="rensheng"><h3>人生之礼</h3><p>成人、婚嫁、拜师等人生重要仪式</p><p>场景：<a href="scenes/master.html">拜师礼</a>、<a href="scenes/wedding.html">传统婚礼</a>、<a href="scenes/coming.html">成人礼</a></p></div><div class="card" id="suishi"><h3>岁时之礼</h3><p>节日、家祭相关礼俗</p><p>场景：<a href="scenes/newyear.html">元日拜年</a>、<a href="scenes/ancestor.html">家祭礼</a></p></div><div class="card card-entry-all"><h3>全部行礼一览</h3><p>查看本站收录的全部 11 条正统行礼</p><p><a href="index-actions.html">进入汇总列表 →</a></p></div></section><h2 style="margin-top:32px;">常用行礼</h2><section class="card-grid"><div class="card"><h3>拱手</h3><p><span class="tier tier-A">礼书原文</span></p><p><a href="actions/gongshou.html">查看详情 →</a></p></div><div class="card"><h3>揖礼</h3><p><span class="tier tier-A">礼书原文</span></p><p><a href="actions/yili.html">查看详情 →</a></p></div><div class="card"><h3>长揖</h3><p><span class="tier tier-C">后世通行</span></p><p><a href="actions/changyi.html">查看详情 →</a></p></div><div class="card"><h3>抱拳</h3><p><span class="tier tier-C">后世通行</span></p><p><a href="actions/baoquan.html">查看详情 →</a></p></div><div class="card"><h3>肃拜</h3><p><span class="tier tier-A">礼书原文</span></p><p><a href="actions/subai.html">查看详情 →</a></p></div></section><p style="margin-top:24px;color:#666;">本网站只做有史料出处的正统行礼，存疑、小众、无史料支撑的内容不收录。</p></main>
+
+<!-- 四礼入门瓷砖 -->
+<section class="tile-band">
+<a class="tile tile-xiang reveal" id="xiangjian" href="scenes/peers.html">
+<span class="tile-bg"></span><span class="tile-tint"></span>
+<span class="tile-inner"><span class="tile-label">相见之礼</span><span class="tile-desc">会面、交际与日常行礼</span><span class="tile-arrow">进入 →</span></span>
+</a>
+<a class="tile tile-rensheng reveal" id="rensheng" href="scenes/master.html">
+<span class="tile-bg"></span><span class="tile-tint"></span>
+<span class="tile-inner"><span class="tile-label">人生之礼</span><span class="tile-desc">成人、婚嫁、拜师仪式</span><span class="tile-arrow">进入 →</span></span>
+</a>
+<a class="tile tile-suishi reveal" id="suishi" href="scenes/newyear.html">
+<span class="tile-bg"></span><span class="tile-tint"></span>
+<span class="tile-inner"><span class="tile-label">岁时之礼</span><span class="tile-desc">节日、家祭相关礼俗</span><span class="tile-arrow">进入 →</span></span>
+</a>
+<a class="tile tile-all reveal" href="index-actions.html">
+<span class="tile-bg"></span><span class="tile-tint"></span>
+<span class="tile-inner"><span class="tile-label">全部行礼一览</span><span class="tile-desc">查看站内收录的 11 条正统行礼</span><span class="tile-arrow">全部查看 →</span></span>
+</a>
+</section>
+
+<main>
+<div class="section-head reveal" id="ch-scene">
+<div class="sh-title"><span class="orn"></span>场景导览<span class="orn orn-r"></span></div>
+<a class="more-link" href="index-actions.html">更多<span class="fish"></span></a>
+</div>
+<div class="scene-strip reveal" id="homeSceneStrip"></div>
+
+<div class="section-head reveal" id="ch-interactive">
+<div class="sh-title"><span class="orn"></span>互动 · 选礼与关系<span class="orn orn-r"></span></div>
+</div>
+<section class="interactive reveal" id="homeInteractive" aria-label="选礼助手与场景行礼关系图">
+  <div class="it-tabs" role="tablist" aria-label="选礼与关系">
+    <button type="button" class="it-tab is-on" role="tab" aria-selected="true" aria-controls="it-pick" id="it-tab-pick">我该行什么礼</button>
+    <button type="button" class="it-tab" role="tab" aria-selected="false" aria-controls="it-map" id="it-tab-map" tabindex="-1">场景 · 行礼关系图</button>
+  </div>
+  <div class="it-panel is-on" id="it-pick" role="tabpanel" aria-labelledby="it-tab-pick"></div>
+  <div class="it-panel" id="it-map" role="tabpanel" aria-labelledby="it-tab-map" hidden></div>
+</section>
+
+<div class="section-head reveal" id="ch-hot">
+<div class="sh-title"><span class="orn"></span>常用行礼<span class="orn orn-r"></span></div>
+<a class="more-link" href="index-actions.html">更多<span class="fish"></span></a>
+</div>
+<section class="card-grid" id="homeHot"></section>
+
+<div class="section-head reveal" id="ch-hex">
+<div class="sh-title"><span class="orn"></span>礼仪速览<span class="orn orn-r"></span></div>
+<a class="more-link" href="index-actions.html">更多<span class="fish"></span></a>
+</div>
+<section class="hex-band reveal">
+<div class="hex-band-inner" id="homeHex"></div>
+</section>
+
+<div class="section-head reveal" id="ch-atlas">
+<div class="sh-title"><span class="orn"></span>行礼速览<span class="orn orn-r"></span></div>
+<a class="more-link" href="atlas.html">进入六面图鉴<span class="fish"></span></a>
+</div>
+<section class="atlas reveal">
+<div class="atlas-figure">
+<img class="atlas-img" decoding="async" id="atlasImg" alt="当前行礼示范图">
+<div class="atlas-ph" id="atlasPh">待补：行礼示范图，4:3，1200×900</div>
+<p class="atlas-cap" id="atlasCap"></p>
+</div>
+<ul class="atlas-list" id="atlasList"></ul>
+</section>
+<p class="note">立体浏览见<a href="atlas.html">「六面图鉴」</a>。</p>
+
+<p class="note" style="margin-top:32px;">本网站只做有史料出处的正统行礼，存疑、小众、无史料支撑的内容不收录。</p>
+</main>
+
 <footer></footer>
 <script src="data.js"></script>
-<script src="js/common.js"></script>
+<script src="js/common.js?v=28"></script>
 </body>
 </html>
