@@ -2854,3 +2854,29 @@ input:focus-visible, summary:focus-visible {
     transform-origin: 50% 100% !important;
   }
 }
+
+/* ================= 第24轮：签上只留首字，朱砂印章式大字 ================= */
+/* 完整礼名保留在结果区；签面只显示一个放大的朱砂方印字，避开窄签挤字。 */
+.qk-stick-word {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  left: 50% !important;
+  top: 30% !important;
+  transform: translateX(-50%) !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", serif !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  color: #8c2f26 !important;
+  padding: 4px 3px !important;
+  border: 2px solid #8c2f26 !important;
+  border-radius: 3px !important;
+  background: rgba(140,47,38,.06) !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 768px) {
+  .qk-stick-word { font-size: 20px !important; padding: 4px 3px !important; }
+}

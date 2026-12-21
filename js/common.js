@@ -1771,7 +1771,7 @@
           '<div class="qk-tube" aria-hidden="true"><img src="' + ROOT + 'img/tube.webp" alt=""></div>' +
           '<div class="qk-stick" title="' + esc(first.name) + '">' +
             '<img src="' + ROOT + 'img/qian.webp" alt="">' +
-            '<span class="qk-stick-word">' + esc(first.name) + '</span>' +
+            '<span class="qk-stick-word">' + esc(Array.from(first.name)[0] || first.name) + '</span>' +
           '</div>' +
           '<div class="qk-sign">' + esc(CN[state.relation] || "") + ' · ' +
             esc((OCCASIONS.filter(function(o){return o.key===state.occasion;})[0]||{}).label || "") + '</div>' +
