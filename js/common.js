@@ -1771,7 +1771,7 @@
           '<div class="qk-tube" aria-hidden="true"><img src="' + ROOT + 'img/tube.webp" alt=""></div>' +
           '<div class="qk-stick" title="' + esc(first.name) + '">' +
             '<img src="' + ROOT + 'img/qian.webp" alt="">' +
-            '<span class="qk-stick-word">' + esc(Array.from(first.name)[0] || first.name) + '</span>' +
+            '<span class="qk-stick-word" style="writing-mode:horizontal-tb!important;text-orientation:mixed!important;left:50%!important;top:30%!important;transform:translateX(-50%)!important;display:inline-flex!important;align-items:center;justify-content:center;font-family:STKaiti,KaiTi,serif!important;font-size:20px!important;line-height:1!important;letter-spacing:0!important;color:#8c2f26!important;padding:4px 3px!important;border:2px solid #8c2f26!important;border-radius:3px!important;background:rgba(140,47,38,.07)!important;white-space:nowrap!important">' + esc(Array.from(first.name)[0] || first.name) + '</span>' +
           '</div>' +
           '<div class="qk-sign">' + esc(CN[state.relation] || "") + ' · ' +
             esc((OCCASIONS.filter(function(o){return o.key===state.occasion;})[0]||{}).label || "") + '</div>' +
