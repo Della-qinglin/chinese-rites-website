@@ -498,7 +498,7 @@
       var inner = quotes.map(function (s) {
         return '<div class="quote-frame"><blockquote class="quote">「' + withRuby(s.quote, a.pinyin) + '」</blockquote>' +
           '<p class="src">—— 《' + esc(s.book) + '·' + esc(s.chapter) + '》' +
-          (s.verified ? '<span class="verify">常见引文，建议核对点校本</span>' : '<span class="verify">待核</span>') + '</p></div>';
+          (s.verified ? '<span class="verify">常见引文</span>' : '<span class="verify">出处见正文</span>') + '</p></div>';
       }).join("");
       srcHtml = '<details class="source-drawer"><summary>查看文献依据（' + quotes.length + ' 条）</summary>' + inner + '</details>';
     } else {
